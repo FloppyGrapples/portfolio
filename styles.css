@@ -1,0 +1,189 @@
+/* ================================
+   GLOBAL (G)
+================================ */
+
+
+/* Reset & base */
+* {
+  box-sizing: border-box;
+}
+
+
+main{
+    background-color: #635bcf;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ff);
+  background-color: #635bcf;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Layout helper */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.grid {
+  display: grid;
+  gap: var(--gap);
+}
+
+.mainContent {
+  padding: 2rem 0;
+}
+
+/* Buttons (optional reuse later) */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.btnPrimary {
+  background: var(--brand);
+  color: #fff;
+}
+
+.btnOutline {
+  border: 1px solid var(--brand);
+  color: var(--brand);
+}
+
+
+/* ================================
+   HEADER + NAVIGATION
+================================ */
+
+.site-header {
+  background: #fff;
+  border-bottom: 1px solid #eaeaea;
+  padding: 0.75rem 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Site name */
+header a:first-of-type {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--brand);
+}
+
+/* navigation */
+.navList {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.navList a {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  transition: 0.15s;
+}
+
+.navList a:hover,
+.navList a:focus {
+  background: #f2f6ff;
+}
+
+
+/* ================================
+   PAGE (P): HOME PAGE
+================================ */
+
+.page--home .hero {
+  padding: 2.5rem 0;
+}
+
+.heroTitle {
+  margin-top: 0;
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+}
+
+.heroLead {
+  margin-top: 0.6rem;
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* About section */
+.about {
+  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.aboutCard {
+  /* border: 1px solid #e9e9e9; */
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  background-color: #635bcf;
+  /* box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03); */
+}
+
+.aboutCard h2 {
+  margin-top: 0;
+}
+
+
+/* ================================
+   FOOTER (S)
+================================ */
+
+.siteFooter {
+  /* border-top: 1px solid #eaeaea; */
+  padding: 1.25rem 0;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.siteFooter small {
+  color: var(--muted);
+}
+
+
+/* ================================
+   RESPONSIVE (Mobile)
+================================ */
+
+@media (max-width: 760px) {
+
+  /* Stack nav vertically if needed */
+  .navList {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  header a:first-of-type {
+    font-size: 1.1rem;
+  }
+
+  .hero {
+    text-align: left;
+  }
+}
+
