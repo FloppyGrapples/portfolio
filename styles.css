@@ -1,5 +1,5 @@
 /* ================================
-   GLOBAL (G)
+   GLOBAL STYLES
 ================================ */
 
 * {
@@ -22,14 +22,9 @@ body {
   background-color: #635bcf;
   color: var(--text);
   line-height: 1.55;
-}
-
-.mainContent{
-  background-color: #635bcf;
-  display: grid;
-  grid-template-rows: auto;
-  text-align: left;
-  padding: 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 a {
@@ -42,32 +37,6 @@ ul {
   padding: 0;
   list-style: none;
 }
-
-.container {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-.grid {
-  display: grid;
-  gap: var(--gap);
-}
-
-.mainContent {
-  padding: 2rem 0;
-}
-
-.sampleCard img {
-  width: 100%;
-  max-width: 250px;   /* <-- limits how big the image can get */
-  height: auto;
-  border-radius: 8px;
-  margin: 0 auto 0.8rem auto;
-  display: block;
-}
-
-
 
 /* ================================
    HEADER + NAVIGATION
@@ -83,6 +52,7 @@ ul {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-left: 20px;
 }
 
 header a:first-of-type {
@@ -109,38 +79,93 @@ header a:first-of-type {
 }
 
 /* ================================
-   HOME PAGE
+   MAIN CONTENT
 ================================ */
 
-.page--home .intro-section {
-  padding: 2.5rem 0;
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center content horizontally */
+  padding: 2rem;
+  width: 100%;
+}
+
+.intro-section, .resumeIntro {
+  max-width: 800px;
+  text-align: left; /* keep text left-aligned */
+}
+
+.introImage {
+  display: block;
+  margin: 0 auto 1rem auto; /* center the image */
+  max-width: 300px;
+  height: auto;
+  border-radius: 8px;
 }
 
 .introTitle {
-  margin-top: 0;
   font-size: clamp(1.75rem, 4vw, 2.4rem);
+  margin-top: 0;
 }
 
 .introLead {
-  margin-top: 0.6rem;
   max-width: 650px;
   color: var(--muted);
   font-size: 1.1rem;
 }
 
-/* About section */
-.about {
+/* About Grid / Cards */
+
+.aboutGrid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
   margin-top: 2rem;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.aboutGrid, .samples.grid {
+  display: grid;
+  gap: var(--gap);
+  max-width: 900px;
+  width: 100%;
 }
 
-.aboutCard {
+.aboutCard, .sampleCard {
+  background-color: #5b55c7;
+  padding: 1rem;
   border-radius: var(--radius);
-  padding: 1.2rem;
-  background-color: #635bcf;
+  text-align: center;
 }
 
-.aboutCard h2 {
+.aboutCard h2, .sampleCard h2 {
+  margin-top: 0;
+}
+
+.sampleCard img {
+  display: block;
+  margin: 0 auto 0.5rem;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Resume Section */
+.resumeWrapper {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.resumeSection {
+  background: #ffffff10;
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.resumeSection h2 {
   margin-top: 0;
 }
 
@@ -151,42 +176,33 @@ header a:first-of-type {
 .siteFooter {
   padding: 1.25rem 0;
   text-align: center;
-  margin-top: 2rem;
 }
 
-.siteFooter small {
-  color: var(--muted);
-}
+/* ================================
+   GRIDS
+================================ */
 
-.page--webSamples .samples {
-  margin-top: 2rem;
+/* About grid: 2 columns desktop */
+.aboutGrid {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
 }
 
-.sampleCard {
-  background-color: #5b55c7;
-  border-radius: var(--radius);
-  padding: 1rem;
-  text-align: center;
+/* Web / Other Samples grid */
+.samples.grid {
+  grid-template-columns: repeat(3, 1fr);
 }
 
-.sampleCard img {
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-  margin-bottom: 0.8rem;
+@media (max-width: 900px) {
+  .samples.grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-.sampleCard h2 {
-  margin: 0.5rem 0;
+@media (max-width: 600px) {
+  .samples.grid {
+    grid-template-columns: 1fr;
+  }
 }
-
-.sampleCard p {
-  margin: 0.3rem 0;
-  color: #e0e0ff;
-}
-
 
 /* ================================
    RESPONSIVE
@@ -202,8 +218,35 @@ header a:first-of-type {
   header a:first-of-type {
     font-size: 1.1rem;
   }
-
+  
   .intro-section {
     text-align: left;
+  }
+}
+
+
+/* ================================
+   WEB SAMPLES GRID RESPONSIVE
+================================ */
+
+/* Default: 3 columns */
+.page--webSamples .samples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* Tablet: 2 columns */
+@media (max-width: 1024px) {
+  .page--webSamples .samples {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 600px) {
+  .page--webSamples .samples {
+    grid-template-columns: 1fr;
   }
 }
