@@ -2,15 +2,18 @@
    GLOBAL (G)
 ================================ */
 
-
-/* Reset & base */
 * {
   box-sizing: border-box;
 }
 
-
-main{
-    background-color: #635bcf;
+:root {
+  --ff: 'Inter', sans-serif;
+  --max-width: 1100px;
+  --gap: 1.5rem;
+  --brand: #4a5cff;
+  --text: #ffffff;
+  --muted: #d4d4d4;
+  --radius: 10px;
 }
 
 body {
@@ -19,6 +22,14 @@ body {
   background-color: #635bcf;
   color: var(--text);
   line-height: 1.55;
+}
+
+.mainContent{
+  background-color: #635bcf;
+  display: grid;
+  grid-template-rows: auto;
+  text-align: left;
+  padding: 2rem;
 }
 
 a {
@@ -32,7 +43,6 @@ ul {
   list-style: none;
 }
 
-/* Layout helper */
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -47,26 +57,6 @@ ul {
 .mainContent {
   padding: 2rem 0;
 }
-
-/* Buttons (optional reuse later) */
-.btn {
-  display: inline-block;
-  padding: 0.6rem 1rem;
-  border-radius: 8px;
-  font-weight: 600;
-  text-align: center;
-}
-
-.btnPrimary {
-  background: var(--brand);
-  color: #fff;
-}
-
-.btnOutline {
-  border: 1px solid var(--brand);
-  color: var(--brand);
-}
-
 
 /* ================================
    HEADER + NAVIGATION
@@ -84,14 +74,12 @@ ul {
   justify-content: space-between;
 }
 
-/* Site name */
 header a:first-of-type {
   font-weight: 700;
   font-size: 1.25rem;
   color: var(--brand);
 }
 
-/* navigation */
 .navList {
   display: flex;
   gap: 1rem;
@@ -109,21 +97,20 @@ header a:first-of-type {
   background: #f2f6ff;
 }
 
-
 /* ================================
-   PAGE (P): HOME PAGE
+   HOME PAGE
 ================================ */
 
-.page--home .hero {
+.page--home .intro-section {
   padding: 2.5rem 0;
 }
 
-.heroTitle {
+.introTitle {
   margin-top: 0;
   font-size: clamp(1.75rem, 4vw, 2.4rem);
 }
 
-.heroLead {
+.introLead {
   margin-top: 0.6rem;
   max-width: 650px;
   color: var(--muted);
@@ -137,24 +124,20 @@ header a:first-of-type {
 }
 
 .aboutCard {
-  /* border: 1px solid #e9e9e9; */
   border-radius: var(--radius);
   padding: 1.2rem;
   background-color: #635bcf;
-  /* box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03); */
 }
 
 .aboutCard h2 {
   margin-top: 0;
 }
 
-
 /* ================================
-   FOOTER (S)
+   FOOTER
 ================================ */
 
 .siteFooter {
-  /* border-top: 1px solid #eaeaea; */
   padding: 1.25rem 0;
   text-align: center;
   margin-top: 2rem;
@@ -164,14 +147,41 @@ header a:first-of-type {
   color: var(--muted);
 }
 
+.page--webSamples .samples {
+  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.sampleCard {
+  background-color: #5b55c7;
+  border-radius: var(--radius);
+  padding: 1rem;
+  text-align: center;
+}
+
+.sampleCard img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 0.8rem;
+}
+
+.sampleCard h2 {
+  margin: 0.5rem 0;
+}
+
+.sampleCard p {
+  margin: 0.3rem 0;
+  color: #e0e0ff;
+}
+
 
 /* ================================
-   RESPONSIVE (Mobile)
+   RESPONSIVE
 ================================ */
 
 @media (max-width: 760px) {
-
-  /* Stack nav vertically if needed */
   .navList {
     gap: 0.5rem;
     flex-wrap: wrap;
@@ -182,8 +192,7 @@ header a:first-of-type {
     font-size: 1.1rem;
   }
 
-  .hero {
+  .intro-section {
     text-align: left;
   }
 }
-
