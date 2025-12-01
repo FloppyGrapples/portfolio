@@ -58,6 +58,17 @@ ul {
   padding: 2rem 0;
 }
 
+.sampleCard img {
+  width: 100%;
+  max-width: 250px;   /* <-- limits how big the image can get */
+  height: auto;
+  border-radius: 8px;
+  margin: 0 auto 0.8rem auto;
+  display: block;
+}
+
+
+
 /* ================================
    HEADER + NAVIGATION
 ================================ */

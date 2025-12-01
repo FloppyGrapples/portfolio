@@ -1,52 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="styles.css">
-        <title>Resume</title>
-    </head>
-    <body>
-        <main>
-            <header>
-                 <header class="site-header">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alex Townshend — Resume</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="page page--resume">
+
+  <!-- Header -->
+  <header class="site-header">
     <div class="container header-inner">
       <a>Alexander Townshend</a>
-        <ul class="navList">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="resume.html">Resume</a></li>
-          <li><a href="webSamples.html">Web App Samples</a></li>
-          <li><a href="otherSamples.html">Other Samples</a></li>
-        </ul>
-      </nav>
+      <ul class="navList">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="webSamples.html">Web App Samples</a></li>
+        <li><a href="otherSamples.html">Other Samples</a></li>
+      </ul>
     </div>
-                <!-- <h1>Alexander Townshend</h1> -->
-            </header>
-        <sention>
-            <h2> Contact Information:</h2>
-            <p>
-                Fall River, Nova Scotia, CA <br> 103 High Road</br> B2T 1N3 902-448-3819
-        </sention>
-        <section>
-            <h3> Objective</h3>
-            <p>
-                To finish this project with an understanding of what I'm doing.
-            </p>
-        </section>
-        <section>
-            <h3>Work Experience</h3>
-                <strong> Stanfeild International Airport</strong>
-                <ul>
-                    <li> Strong time management skills</li>
-                    <li> Strong Multitasking skills</li>
-                    <li> Excellent teamwork skills</li>
-                    <li> Excellent customer service skills</li>
-                    <li> Used to working in an extremley fast paced environment</li>
-                    
-                </ul>
-                
-                
+  </header>
 
-        </section>
-    </body>
+  <!-- Main Content -->
+  <main class="container mainContent" id="main">
+
+    <!-- Resume Title -->
+    <section class="intro-section">
+      <h1 class="introTitle">Resume</h1>
+      <p class="introLead">Below is my professional resume, including education, experience, and technical skills.</p>
+    </section>
+
+    <!-- Resume Content -->
+    <section class="grid about">
+
+      <!-- Contact Card -->
+      <div class="aboutCard">
+        <h2>Contact Information</h2>
+        <ul>
+          <li>Email: <a href="mailto:alextownshend@live.ca">alextownshend@live.ca</a></li>
+          <li>GitHub: <a href="https://github.com/alex">github.com/alex</a></li>
+        </ul>
+      </div>
+
+      <!-- Education -->
+      <div class="aboutCard">
+        <h2>Education</h2>
+        <p><strong>Nova Scotia Community College</strong><br>
+        IT Web Development — 2024–2026</p>
+      </div>
+
+      <!-- Experience -->
+      <div class="aboutCard">
+        <h2>Experience</h2>
+        <p>Include your job history here or add placeholder content if needed.</p>
+      </div>
+
+      <!-- Skills -->
+      <div class="aboutCard">
+        <h2>Technical Skills</h2>
+        <ul>
+          <li>HTML, CSS, JavaScript</li>
+          <li>Responsive Design</li>
+          <li>Git & GitHub</li>
+          <li>UI / UX Principles</li>
+        </ul>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="siteFooter">
+    <div class="container">
+      <small>&copy; 2025 Alex Townshend — Built with HTML, CSS, grit and determination.</small>
+    </div>
+  </footer>
+
+</body>
 </html>
